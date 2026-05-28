@@ -4,7 +4,7 @@ spring:
   ai:
     google:
       genai:
-        api-key: AIzaSyB6Nasoq-FNyn7URpMm2Rnx-QGKQFP6iWI
+        api-key:  ${GOOGLE_GENAI_API_KEY}
         chat:
           options:
             model: gemini-2.5-flash
