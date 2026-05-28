@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: gastronomia-api
+  ai:
+    google:
+      genai:
+        api-key: AIzaSyB6Nasoq-FNyn7URpMm2Rnx-QGKQFP6iWI
+        chat:
+          options:
+            model: gemini-2.5-flash
+            temperature: 0.7
