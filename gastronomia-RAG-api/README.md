@@ -43,3 +43,6 @@ ollama pull mxbai-embed-large
 
 # Modelo para chatear y procesar las respuestas (Llama3, Mistral, etc.)
 ollama pull llama3
+
+### 3.ENDPOINT
+GET http://localhost:8090/api/v1/recetas/preguntar?query=¿Cómo preparo el tiramisú según el canal?
