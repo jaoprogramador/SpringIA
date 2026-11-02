@@ -1,0 +1,236 @@
+openapi: 3.0.3
+info:
+  title: Mi API de Restaurantes Michelin
+  description: Api de ejemplo que demuestra un CRUD y búsquedas avanzadas de restaurantes con estrella Michelin
+  version: 1.0.0
+servers:
+  - url: http://localhost:8090/api
+paths:
+  /restaurantes:
+    get:
+      tags:
+        - Restaurante
+      operationId: getAllRestaurantes
+      summary: Obtener todos los restaurantes
+      description: Retorna una lista de todos los restaurantes Michelin registrados en el sistema
+      responses:
+        '200':
+          description: Lista de restaurantes obtenida exitosamente
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RestauranteResponse'
+        '204':
+          description: Lista de restaurantes vacía
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RestauranteResponse'
+        '500':
+          description: Error interno en el servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: Error inesperado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      tags:
+        - Restaurante
+      operationId: saveRestaurante
+      summary: Crear un nuevo restaurante
+      description: Agrega un nuevo restaurante con estrellas Michelin a la base de datos del sistema
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RestauranteRequest'
+      responses:
+        '201':
+          description: Restaurante creado correctamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RestauranteResponse'
+        '400':
+          description: Datos de entrada del restaurante incorrectos
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Error interno en el servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: Error inesperado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /restaurantes/buscar:
+    get:
+      tags:
+        - Restaurante
+      operationId: searchRestaurante
+      summary: Buscar restaurantes por ciudad y cantidad de estrellas Michelin
+      description: Retorna una lista de restaurantes que coinciden con la ciudad y las estrellas especificadas.
+      parameters:
+        - name: ciudad
+          in: query
+          description: Nombre de la ciudad para buscar restaurantes
+          required: true
+          schema:
+            type: string
+            minLength: 3
+            maxLength: 50
+            pattern: '^[a-zA-Z](?:[a-zA-Z]|(?<![- ])[- ](?![- ]))*[a-zA-Z]$'
+        - name: estrellas
+          in: query
+          description: Cantidad de estrellas Michelin (1 a 3)
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 3
+      responses:
+        '200':
+          description: Lista de restaurantes obtenida exitosamente
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RestauranteResponse'
+        '204':
+          description: No se encontraron restaurantes con los criterios especificados
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RestauranteResponse'
+        '400':
+          description: Parámetros de búsqueda inválidos
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Error interno en el servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: Error inesperado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+components:
+  schemas:
+    RestauranteResponse:
+      type: object
+      required:
+        - id
+        - nombre
+        - chef
+        - ciudad
+        - fechaInauguracion
+        - precioMedio
+        - estrellas
+      properties:
+        id:
+          type: integer
+          description: identificador único del restaurante
+          readOnly: true
+        nombre:
+          type: string
+          description: nombre del restaurante
+        chef:
+          type: string
+          description: nombre del chef principal o ejecutivo
+        ciudad:
+          type: string
+          description: ciudad donde se ubica el restaurante
+        fechaInauguracion:
+          type: string
+          format: date
+          description: fecha de apertura del restaurante (AAAA-MM-DD)
+        precioMedio:
+          type: number
+          format: double
+          description: precio medio estimado por cubierto
+        estrellas:
+          type: integer
+          description: número de estrellas Michelin concedidas (1 a 3)
+
+    RestauranteRequest:
+      type: object
+      required:
+        - nombre
+        - chef
+        - ciudad
+        - fechaInauguracion
+        - precioMedio
+        - estrellas
+      properties:
+        nombre:
+          type: string
+          minLength: 3
+          maxLength: 50
+          pattern: '^[a-zA-Z](?:[a-zA-Z]|(?<![- ])[- ](?![- ]))*[a-zA-Z]$'
+          description: nombre del restaurante
+        chef:
+          type: string
+          minLength: 3
+          maxLength: 40
+          pattern: '^[a-zA-Z](?:[a-zA-Z]|(?<![- ])[- ](?![- ]))*[a-zA-Z]$'
+          description: nombre del chef principal
+        ciudad:
+          type: string
+          minLength: 3
+          maxLength: 50
+          pattern: '^[a-zA-Z](?:[a-zA-Z]|(?<![- ])[- ](?![- ]))*[a-zA-Z]$'
+          description: ciudad donde se ubica
+        fechaInauguracion:
+          type: string
+          format: date
+          description: fecha de apertura del restaurante (AAAA-MM-DD)
+        precioMedio:
+          type: number
+          format: double
+          minimum: 20.0
+          description: precio medio estimado por cubierto
+        estrellas:
+          type: integer
+          minimum: 1
+          maximum: 3
+          description: número de estrellas Michelin (1, 2 o 3)
+
+    Error:
+      type: object
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: integer
+          description: código del error
+        message:
+          type: string
+          description: descripción del error

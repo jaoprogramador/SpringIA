@@ -1,11 +1,7 @@
 package com.jao.recetas.junit.controller;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.jao.recetas.controller.CategoriasController;
 import com.jao.recetas.dto.CategoriaRequest;
 import com.jao.recetas.dto.CategoriaResponse;
-import com.jao.recetas.util.exception.InvalidOperationException;
-import com.jao.recetas.util.exception.ResourceNotFoundException;
-import com.jao.recetas.services.CategoriasService;
 import org.junit.jupiter.api.Test;
 
 import static org.mockito.Mockito.*;
