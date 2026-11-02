@@ -3,8 +3,6 @@ package com.jao.recetas.integration.controller;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.jao.recetas.dto.CategoriaRequest;
 import com.jao.recetas.dto.CategoriaResponse;
-import com.jao.recetas.util.exception.InvalidOperationException;
-import com.jao.recetas.util.exception.ResourceNotFoundException;
 import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;

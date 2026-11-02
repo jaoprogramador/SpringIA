@@ -5,9 +5,6 @@ import com.jao.recetas.dto.CategoriaResponse;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import com.jao.recetas.services.CategoriasService;
-import com.jao.recetas.util.exception.InvalidOperationException;
-import com.jao.recetas.util.exception.ResourceNotFoundException;
 import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;

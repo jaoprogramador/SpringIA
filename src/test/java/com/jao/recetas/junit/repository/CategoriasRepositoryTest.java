@@ -1,7 +1,6 @@
 package com.jao.recetas.junit.repository;
 
 import com.jao.recetas.dto.CategoriaResponse;
-import com.jao.recetas.repository.CategoriasRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;

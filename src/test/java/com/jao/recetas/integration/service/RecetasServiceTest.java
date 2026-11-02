@@ -1,9 +1,6 @@
 package com.jao.recetas.integration.service;
 import com.jao.recetas.dto.RecetaRequest;
 import com.jao.recetas.dto.RecetaResponse;
-import com.jao.recetas.services.RecetasService;
-import com.jao.recetas.util.exception.InvalidOperationException;
-import com.jao.recetas.util.exception.ResourceNotFoundException;
 import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;

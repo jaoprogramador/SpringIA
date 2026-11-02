@@ -1,91 +1,52 @@
 package com.jao.recetas.controller;
 
-import com.jao.recetas.dto.RecetaRequest;
-import com.jao.recetas.dto.RecetaResponse;
-import com.jao.recetas.model.Recetas;
-import com.jao.recetas.services.RecetasService;
-import com.jao.recetas.util.exception.InvalidDataException;
-import com.jao.recetas.util.exception.ResourceNotFoundException;
-import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpHeaders;
+import com.jao.api.RestauranteApi;
+import com.jao.dto.RestauranteRequest;
+import com.jao.dto.RestauranteResponse;
+import com.jao.recetas.services.RestauranteService;
+import com.jao.recetas.services.RestauranteServiceImpl;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
-import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
+import org.springframework.web.bind.annotation.RestController;
 
-import java.net.URI;
 import java.util.List;
-import java.util.Optional;
 
 @RestController
-@RequestMapping("/api/recetas")
-@RequiredArgsConstructor
-public class RecetasController {
 
-    private final RecetasService recetasService;
+public class RecetasController implements RestauranteApi {
 
-    @GetMapping()
-    public ResponseEntity <?> getAll(){
-        List<RecetaResponse> recetas= this.recetasService.findAllOrderByTituloAsc();
-        if (recetas.isEmpty()){
+    private final RestauranteService restauranteService;
+
+    public RecetasController(RestauranteService restauranteService) {
+        this.restauranteService = restauranteService;
+    }
+
+
+    @Override
+    public ResponseEntity<List<RestauranteResponse>> getAllRestaurantes() {
+        List<RestauranteResponse> restaurantes= this.restauranteService.findAll();
+        if(restaurantes.isEmpty()){
             return ResponseEntity.noContent().build();
         }
-        return ResponseEntity.ok(recetas);
+        return ResponseEntity.ok(restaurantes);
     }
 
+    @Override
+    public ResponseEntity<RestauranteResponse> saveRestaurante(RestauranteRequest restauranteRequest) {
 
-    @GetMapping(value ="/{id}")
-    public ResponseEntity <?> getRecetasById(@PathVariable Integer id){
-        Optional<RecetaResponse> recetas = recetasService.findRecetaById(id);
-        if (recetas.isEmpty()){
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("No se encontró la receta con id "+id);
-        }
-        return ResponseEntity.ok(recetas.get()) ;
+        return ResponseEntity.status(HttpStatus.CREATED).body(this.restauranteService.createEmpleado(restauranteRequest));
     }
 
-    @GetMapping("/{infix}")
-    public ResponseEntity<?> findByTituloContaining(@PathVariable String infix) {
-        List<RecetaResponse> recetas = this.recetasService.findByNombreContainingIgnoreCaseOrderByTituloAsc(infix);
-        if (recetas.isEmpty()) {
-            return ResponseEntity.noContent().build();
-        }
+    @Override
+    public ResponseEntity<List<RestauranteResponse>> searchRestaurante(String ciudad, Integer estrellas) {
+        // 1. Llamada a la capa de servicio
 
-        return ResponseEntity.ok(recetas);
-    }
+        List<RestauranteResponse> restaurantes = restauranteService.buscarPorCiudadYEstrellas(ciudad, estrellas);
 
-    @PostMapping()
-    public ResponseEntity <?> create(@RequestBody RecetaRequest recetaRequest) {
-        try {
-            RecetaResponse receta = this.recetasService.createReceta(recetaRequest);
-            return ResponseEntity.status(HttpStatus.CREATED).body(receta);
-        } catch (ResourceNotFoundException e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
-        } catch (Exception e) {
-            return ResponseEntity.internalServerError().body("Ha ocurrido un error inesperado");
+        // 2. Control de respuestas según el contrato (200 OK o 204 No Content)
+        if (restaurantes.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NO_CONTENT).body(restaurantes);
         }
 
-    }
-
-    @PutMapping(value ="/{id}")
-    public ResponseEntity <?> update(@PathVariable Integer id, @RequestBody RecetaRequest recetaRequest){
-        try {
-            RecetaResponse receta = this.recetasService.createReceta(recetaRequest);
-            return ResponseEntity.status(HttpStatus.CREATED).body(receta);
-        } catch (ResourceNotFoundException e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
-        } catch (Exception e) {
-            return ResponseEntity.internalServerError().body("Ha ocurrido un error inesperado");
-        }
-    }
-
-    @DeleteMapping(value ="/{id}")
-    public ResponseEntity <String> detete(@PathVariable Integer id){
-        if(this.recetasService.deleteReceta(id)){
-            return ResponseEntity.noContent().build();
-        }
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).body("No se encontró la receta con id "+id);
-
-    }
-
+        return ResponseEntity.ok(restaurantes);    }
 }

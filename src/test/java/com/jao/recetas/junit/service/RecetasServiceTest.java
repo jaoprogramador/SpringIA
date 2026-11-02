@@ -2,20 +2,14 @@ package com.jao.recetas.junit.service;
 
 import com.jao.recetas.dto.CategoriaResponse;
 import com.jao.recetas.dto.RecetaResponse;
-import com.jao.recetas.repository.CategoriasRepository;
-import com.jao.recetas.repository.RecetasRepository;
-import com.jao.recetas.services.CategoriasServiceImpl;
 import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
-import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 
-import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 

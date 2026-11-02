@@ -1,8 +1,5 @@
 package com.jao.recetas.junit.service;
 import com.jao.recetas.dto.CategoriaResponse;
-import com.jao.recetas.repository.CategoriasRepository;
-import com.jao.recetas.repository.RecetasRepository;
-import com.jao.recetas.services.CategoriasServiceImpl;
 import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
